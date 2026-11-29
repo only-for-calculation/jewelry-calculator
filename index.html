@@ -708,7 +708,7 @@ const smallEl=card.querySelector('small');
    ctx.textBaseline='middle';
    ctx.textAlign='right';
    const sRect=smallEl.getBoundingClientRect();
-   const dateText='査定日 '+published.split(' ')[0].replace('(','（').replace(')','）');
+   const dateText='相場日付 '+published.split(' ')[0].replace('(','（').replace(')','）');
    ctx.fillText(dateText,width-20,sRect.top-base.top+sRect.height/2);
    ctx.textAlign='left';
   }

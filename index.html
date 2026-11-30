@@ -41,6 +41,7 @@ input,select{width:100%;border:1px solid #cbd4d9;border-radius:11px;padding:13px
 .result strong{font-size:clamp(20px,5vw,35px);overflow-wrap:anywhere;display:block;margin:9px 0}
 
 .result small{color:#c2d2db}
+ .result .note{border-top:1px solid rgba(255,255,255,.18);margin-top:10px;padding-top:10px;font-size:11px;line-height:1.7;color:#c2d2db}
 
 .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:14px}
  .grade-badge{background:#b18c4e;color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
@@ -192,6 +193,7 @@ a{color:#26698a}
 <span id="gem">—</span>
 
 </div>
+<div class="note">※こちらの金額は必ずしも査定額を保証するものではありません。実物のお品物や地金相場により変動することがございます。ご了承くださいませ。</div>
 
 </div>
 
@@ -624,7 +626,7 @@ $('copyDetails').addEventListener('click',async()=>{
 
   const elements=card.querySelectorAll(
 
-   'small,strong,.row span'
+   'small,strong,.row span,.note'
 
   );
 
@@ -700,6 +702,12 @@ $('copyDetails').addEventListener('click',async()=>{
 
   });
 
+const noteEl=card.querySelector('.note');
+if(noteEl){
+ const nRect=noteEl.getBoundingClientRect();
+ ctx.fillStyle='rgba(255,255,255,0.18)';
+ ctx.fillRect(20,nRect.top-base.top,width-40,1);
+}
 const smallEl=card.querySelector('small');
   if(smallEl&&typeof published==='string'&&published){
    const sStyle=getComputedStyle(smallEl);

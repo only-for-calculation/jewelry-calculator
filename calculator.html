@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ミニ電卓｜地金買取価格 計算</title>
+<style>
+body{font-family:-apple-system,'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:#f2f5f7;color:#152b36;margin:0}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:23px;margin:0 0 5px}
+.sub{font-size:12px;color:#62717b;margin:0 0 20px}
+.btn{display:block;width:100%;box-sizing:border-box;border:0;border-radius:11px;background:#172c38;color:#fff;font-size:16px;font-weight:700;padding:14px;text-align:center;text-decoration:none;margin-top:16px}
+.calc{width:250px;margin:0 auto;background:#fff;border:1px solid #dce4e8;border-radius:14px;padding:12px;box-shadow:0 4px 18px rgba(22,44,56,.08)}
+.calc .disp{background:#172c38;color:#fff;border-radius:9px;padding:12px;font-size:26px;font-weight:700;text-align:right;min-height:32px;overflow:hidden;margin-bottom:9px}
+.calc .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.calc button{border:1px solid #cbd4d9;background:#f4f7f9;color:#152b36;border-radius:10px;font-weight:700;cursor:pointer;padding:0;height:46px;font-size:17px;touch-action:manipulation}
+.calc button.op{background:#e9eff2;color:#1a3644}
+.calc button.clr{background:#fdf0f4;color:#b03a5b;border-color:#eccdd6;font-size:14px}
+.calc button.eq{background:#b18c4e;color:#fff;border-color:#b18c4e;grid-column:span 4;height:50px;font-size:19px}
+.calc button:active{filter:brightness(.93)}
+.hint{font-size:12px;color:#6a7880;line-height:1.65;text-align:center;margin:10px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>ミニ電卓</h1>
+<p class="sub">＋ − × ÷ だけのシンプルな電卓です</p>
+<div class="calc" id="calc">
+<div class="disp" id="disp">0</div>
+<div class="grid">
+<button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="op" data-k="/">÷</button>
+<button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="op" data-k="*">×</button>
+<button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="op" data-k="-">−</button>
+<button data-k="0">0</button><button data-k=".">.</button><button class="clr" data-k="C">C/AC</button><button class="op" data-k="+">+</button>
+<button class="eq" data-k="=">=</button>
+</div>
+</div>
+<p class="hint">C/ACボタン：1回タップ＝入力だけクリア／ダブルタップ＝全部クリア</p>
+<a class="btn" href="./index.html">買取計算に戻る</a>
+</div>
+<script>
+var disp=document.getElementById('disp'),cur='0',acc=null,op=null,wait=false,lastC=0;
+function show(){disp.textContent=cur;}
+function calc(a,b,o){a=parseFloat(a);b=parseFloat(b);if(o==='+')return a+b;if(o==='-')return a-b;if(o==='*')return a*b;if(o==='/')return b===0?NaN:a/b;return b;}
+function fmt(v){if(isNaN(v))return 'エラー';return String(Math.round(v*1e10)/1e10);}
+function allClear(){cur='0';acc=null;op=null;wait=false;}
+document.getElementById('calc').addEventListener('click',function(e){
+ var btn=e.target.closest('button');if(!btn)return;var k=btn.getAttribute('data-k'),now=Date.now();
+ if(/[0-9]/.test(k)){if(wait){cur=k;wait=false;}else{cur=(cur==='0')?k:cur+k;}}
+ else if(k==='.'){if(wait){cur='0.';wait=false;}else if(cur.indexOf('.')<0)cur+='.';}
+ else if(k==='C'){if(now-lastC<350){allClear();lastC=0;}else{cur='0';wait=false;lastC=now;}}
+ else if(k==='='){if(acc!==null&&op){cur=fmt(calc(acc,cur,op));acc=null;op=null;wait=true;}}
+ else{if(acc!==null&&op&&!wait){cur=fmt(calc(acc,cur,op));}acc=cur;op=k;wait=true;}
+ show();
+});
+</script>
+</body>
+</html>

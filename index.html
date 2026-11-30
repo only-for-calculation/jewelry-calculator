@@ -40,7 +40,7 @@ input,select{width:100%;border:1px solid #cbd4d9;border-radius:11px;padding:13px
 
 .result strong{font-size:clamp(20px,5vw,35px);overflow-wrap:anywhere;display:block;margin:9px 0}
 
-.result small{color:#c2d2db}
+.result small{color:#c2d2db}.result .item-no{background:transparent;color:#fff;border:0;border-bottom:1px solid rgba(255,255,255,.45);font-size:17px;font-weight:700;font-family:inherit;padding:3px 2px;border-radius:0}
  .result .note{border-top:1px solid rgba(255,255,255,.18);margin-top:10px;padding-top:10px;font-size:11px;line-height:1.7;color:#c2d2db}
 
 .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:14px}
@@ -167,7 +167,7 @@ a{color:#26698a}
 
 <div class="result">
 
-<small>概算買取金額</small>
+<select id="itemNo" class="item-no" aria-label="点数"></select>
 
 <strong id="total">—</strong>
 
@@ -306,7 +306,7 @@ const $=id=>document.getElementById(id);
 
 const fmt=n=>Math.floor(n).toLocaleString('ja-JP');
 
-const STORE='housho-auto-rates-v1';
+const STORE='housho-auto-rates-v1';const itemNoSel=document.getElementById('itemNo');if(itemNoSel){for(let i=1;i<=30;i++){const o=document.createElement('option');o.value=i;o.textContent=i+'点目';itemNoSel.appendChild(o);}}
 
 let rates={...initial};
 
@@ -709,17 +709,15 @@ if(noteEl){
  ctx.fillStyle='rgba(255,255,255,0.18)';
  ctx.fillRect(20,nRect.top-base.top,width-40,1);
 }
-const smallEl=card.querySelector('small');
-  if(smallEl&&typeof published==='string'&&published){
-   const sStyle=getComputedStyle(smallEl);
-   ctx.fillStyle=sStyle.color;
-   ctx.font=sStyle.fontWeight+' '+sStyle.fontSize+' '+sStyle.fontFamily;
-   ctx.textBaseline='middle';
-   ctx.textAlign='right';
-   const sRect=smallEl.getBoundingClientRect();
-   const dateText='相場日付 '+published.split(' ')[0].replace('(','（').replace(')','）');
-   ctx.fillText(dateText,width-20,sRect.top-base.top+sRect.height/2);
+const selEl=card.querySelector('.item-no');
+  if(selEl){
+   const sRect=selEl.getBoundingClientRect();
+   const fam=getComputedStyle(card).fontFamily;ctx.textBaseline='middle';
+   ctx.fillStyle='#fff';
+   ctx.font='700 17px '+fam;
    ctx.textAlign='left';
+   ctx.fillText(selEl.value+'点目',sRect.left-base.left,sRect.top-base.top+sRect.height/2);
+   if(typeof published==='string'&&published){ctx.fillStyle='#c2d2db';ctx.font='400 13px '+fam;ctx.textAlign='right';const dateText='相場日付 '+published.split(' ')[0].replace('(','（').replace(')','）');ctx.fillText(dateText,width-20,sRect.top-base.top+sRect.height/2);ctx.textAlign='left';}
   }
   // PNG画像を同期的に生成
 

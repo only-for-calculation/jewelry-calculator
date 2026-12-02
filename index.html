@@ -41,7 +41,7 @@ input,select{width:100%;border:1px solid #cbd4d9;border-radius:11px;padding:13px
 .result strong{font-size:clamp(20px,5vw,35px);overflow-wrap:anywhere;display:block;margin:9px 0}
 
 .result small{color:#c2d2db}.result .item-no{background:transparent;color:#fff;border:0;border-bottom:1px solid rgba(255,255,255,.45);font-size:17px;font-weight:700;font-family:inherit;padding:3px 2px;border-radius:0}
- .result .note{border-top:1px solid rgba(255,255,255,.18);margin-top:10px;padding-top:10px;font-size:11px;line-height:1.7;color:#c2d2db}
+ .brand-logo{width:34px;height:34px;object-fit:contain;flex:none}.result .note{border-top:1px solid rgba(255,255,255,.18);margin-top:10px;padding-top:10px;font-size:11px;line-height:1.7;color:#c2d2db}
 
 .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:14px}
  .grade-badge{background:#b18c4e;color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
@@ -167,7 +167,7 @@ a{color:#26698a}
 
 <div class="result">
 
-<select id="itemNo" class="item-no" aria-label="点数"></select>
+<div style="display:flex;align-items:center;gap:8px"><img class="brand-logo" src="housho-logo-mark-white.png" alt="HOUSHO"><select id="itemNo" class="item-no" aria-label="点数"></select></div>
 
 <strong id="total">—</strong>
 

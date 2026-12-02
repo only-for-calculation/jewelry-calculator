@@ -623,7 +623,7 @@ $('copyDetails').addEventListener('click',async()=>{
 
   }
 
-  ctx.fill();
+  ctx.fill();const logoEl=card.querySelector('.brand-logo');if(logoEl&&logoEl.complete&&logoEl.naturalWidth){const lRect=logoEl.getBoundingClientRect();ctx.drawImage(logoEl,lRect.left-base.left,lRect.top-base.top,lRect.width,lRect.height);}
 
   const elements=card.querySelectorAll(
 

@@ -189,9 +189,17 @@ a{color:#26698a}
 
 <div class="row">
 
-<span>宝石代</span>
+<span>宝石代①</span>
 
-<span id="gem">—</span>
+<span id="gemR1">—</span>
+
+</div>
+
+<div class="row">
+
+<span>宝石代②</span>
+
+<span id="gemR2">—</span>
 
 </div>
 <div class="note">※こちらの金額は必ずしも査定額を保証するものではありません。実物のお品物や地金相場により変動することがございます。ご了承くださいませ。</div>
@@ -430,7 +438,7 @@ function calc(){
 
   $('total').textContent='入力を確認';
 
-  ['net','metal','gem','gem1','gem2'].forEach(
+  ['net','metal','gemR1','gemR2','gem1','gem2'].forEach(
 
    id=>$(id).textContent='—'
 
@@ -474,6 +482,8 @@ function calc(){
 
    displayRange(low,high,upperEntered&&val('ct'+i)>0);
 
+  $('gemR'+i).textContent=$('gem'+i).textContent;
+
  }
 
  const gemLow=lows[0]+lows[1];
@@ -484,8 +494,6 @@ function calc(){
        $('gradeBadge').textContent=$('grade').value;
 
  $('metal').textContent=fmt(metal)+' 円';
-
- $('gem').textContent=displayRange(gemLow,gemHigh,anyUpper);
 
  copyValue=displayRange(
 

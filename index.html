@@ -443,6 +443,7 @@ function calc(){
    id=>$(id).textContent='—'
 
   );
+  $('gemR1').previousElementSibling.textContent='\u5b9d\u77f3\u4ee3\u2460';$('gemR2').previousElementSibling.textContent='\u5b9d\u77f3\u4ee3\u2461';
 
   return;
 
@@ -483,7 +484,10 @@ function calc(){
    displayRange(low,high,upperEntered&&val('ct'+i)>0);
 
   $('gemR'+i).textContent=$('gem'+i).textContent;
-
+  const
+   ctRaw=$('ct'+i).value.trim();
+const
+ lab=$('gemR'+i).previousElementSibling;if(lab)lab.textContent='\u5b9d\u77f3\u4ee3'+(i===1?'\u2460':'\u2461')+(val('ct'+i)>0&&ctRaw?'\u0020'+ctRaw+'\u0020ct':'');
  }
 
  const gemLow=lows[0]+lows[1];
